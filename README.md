@@ -68,7 +68,7 @@ DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/app_db
 
 ```bash
 # create the schema in PostgreSQL (students, subjects, attendance, marks, batches, settings)
-npx drizzle-kit push --config drizzle.config.json
+npx drizzle-kit push --config drizzle.config.ts
 
 # run the app — the demo cohort is auto-seeded on the first request
 npm run dev          # or: npm run build && npm run start
@@ -198,5 +198,17 @@ npm run build      # production build
 npm run start      # production server
 npm run typecheck  # tsc --noEmit
 npm run lint       # eslint
-npx drizzle-kit push --config drizzle.config.json
+npx drizzle-kit push --config drizzle.config.ts
 ```
+
+## Deploying to Vercel
+
+Create a PostgreSQL database using a provider such as Neon or Supabase. In Vercel, add its connection string as `DATABASE_URL` in **Project Settings → Environment Variables** and enable it for every environment you deploy to (Production, Preview, and/or Development). Redeploy after saving the variable.
+
+Apply the schema to that database before using the app. Set `DATABASE_URL` locally to the same connection string and run:
+
+```bash
+npx drizzle-kit push --config drizzle.config.ts
+```
+
+Keep the connection string secret; do not commit it to the repository.
